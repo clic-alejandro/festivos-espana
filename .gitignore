@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Generated web builds
+www/
+
+# Generated deployment packages
+deploy/bluehost-app/
+
+# Vercel local metadata
+.vercel/
+
+# Local env files
+.env
+.env.*
+!.env.example

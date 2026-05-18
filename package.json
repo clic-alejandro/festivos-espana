@@ -1,0 +1,12 @@
+{
+  "name": "festivos-espana",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "build:bluehost": "node scripts/build-bluehost-package.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
