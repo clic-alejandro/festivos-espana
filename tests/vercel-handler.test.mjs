@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import handler from '../api/provider/[...path]/index.js';
+import handler from '../api/provider.js';
 
 function createResponse() {
   return {
@@ -27,7 +27,7 @@ function createResponse() {
 
 test('vercel proxy rejects invalid upstream paths', async () => {
   const response = createResponse();
-  await handler({ query: { path: ['..', 'secrets'] } }, response);
+  await handler({ query: { path: '../secrets' }, url: '/api/provider?path=../secrets' }, response);
   assert.equal(response.statusCode, 400);
   assert.deepEqual(response.body, { error: 'invalid_provider_path' });
 });
@@ -44,7 +44,7 @@ test('vercel proxy forwards valid paths and caches CDN responses', async () => {
   };
 
   const response = createResponse();
-  await handler({ query: { path: ['2026', 'comunidades.json'] } }, response);
+  await handler({ query: { path: '2026/comunidades.json' }, url: '/api/provider?path=2026/comunidades.json' }, response);
 
   assert.equal(response.statusCode, 200);
   assert.equal(response.body, '{"ok":true}');

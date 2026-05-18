@@ -9,7 +9,7 @@
 
 ## Archivos clave
 
-- `api/provider/[...path]/index.js`
+- `api/provider.js`
 - `vercel.json`
 - `manifest.webmanifest`
 - `sw.js`
